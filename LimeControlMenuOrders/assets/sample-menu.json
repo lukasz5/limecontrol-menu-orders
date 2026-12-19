@@ -1,0 +1,138 @@
+{
+  "v": 1,
+  "currency": "PLN",
+  "decimals": 2,
+  "modes": ["onsite", "takeaway"],
+  "table": {"required": true, "allowed": "1-12, Bar", "signed": false},
+  "notes": true,
+  "noteMax": 300,
+  "maxQty": 20,
+  "maxLines": 40,
+  "notify": [],
+  "info": {
+    "pl": "Kuchnia czynna do 21:00. Zamówienie zapłacisz przy barze lub u kelnera.",
+    "en": "The kitchen is open until 9 pm. Pay at the bar or with your server.",
+    "de": "Die Küche ist bis 21 Uhr geöffnet. Bezahlt wird an der Bar oder beim Service."
+  },
+  "categories": [
+    {
+      "code": "coffee",
+      "name": {"pl": "Kawa", "en": "Coffee", "de": "Kaffee"},
+      "description": {"pl": "Ziarno z lokalnej palarni.", "en": "Beans from a local roastery.", "de": "Bohnen aus einer lokalen Rösterei."},
+      "available": true,
+      "items": [
+        {
+          "code": "espresso",
+          "name": {"pl": "Espresso", "en": "Espresso", "de": "Espresso"},
+          "description": {"pl": "Podwójne espresso.", "en": "Double espresso.", "de": "Doppelter Espresso."},
+          "price": 900, "available": true, "image": "", "imageAlt": {},
+          "allergens": [], "tags": ["vegan"], "spicy": 0, "variants": [], "extras": [], "maxExtras": 0
+        },
+        {
+          "code": "cappuccino",
+          "name": {"pl": "Cappuccino", "en": "Cappuccino", "de": "Cappuccino"},
+          "description": {"pl": "Espresso z mleczną pianką.", "en": "Espresso with milk foam.", "de": "Espresso mit Milchschaum."},
+          "price": 1200, "available": true, "image": "", "imageAlt": {},
+          "allergens": ["milk"], "tags": ["vegetarian", "popular"], "spicy": 0,
+          "variants": [
+            {"code": "S", "name": {"pl": "Małe 200 ml", "en": "Small 200 ml", "de": "Klein 200 ml"}, "price": 1200, "available": true},
+            {"code": "L", "name": {"pl": "Duże 350 ml", "en": "Large 350 ml", "de": "Groß 350 ml"}, "price": 1500, "available": true}
+          ],
+          "extras": [
+            {"code": "oat", "name": {"pl": "Mleko owsiane", "en": "Oat milk", "de": "Hafermilch"}, "price": 200, "available": true},
+            {"code": "shot", "name": {"pl": "Dodatkowe espresso", "en": "Extra shot", "de": "Extra Shot"}, "price": 300, "available": true},
+            {"code": "syrup", "name": {"pl": "Syrop waniliowy", "en": "Vanilla syrup", "de": "Vanillesirup"}, "price": 250, "available": true}
+          ],
+          "maxExtras": 2
+        },
+        {
+          "code": "flatwhite",
+          "name": {"pl": "Flat white", "en": "Flat white", "de": "Flat White"},
+          "description": {"pl": "Podwójne espresso i aksamitne mleko.", "en": "Double espresso with silky milk.", "de": "Doppelter Espresso mit samtiger Milch."},
+          "price": 1400, "available": true, "image": "", "imageAlt": {},
+          "allergens": ["milk"], "tags": ["vegetarian"], "spicy": 0, "variants": [],
+          "extras": [
+            {"code": "oat", "name": {"pl": "Mleko owsiane", "en": "Oat milk", "de": "Hafermilch"}, "price": 200, "available": true}
+          ],
+          "maxExtras": 1
+        }
+      ]
+    },
+    {
+      "code": "breakfast",
+      "name": {"pl": "Śniadania", "en": "Breakfast", "de": "Frühstück"},
+      "description": {},
+      "available": true,
+      "items": [
+        {
+          "code": "shakshuka",
+          "name": {"pl": "Szakszuka", "en": "Shakshuka", "de": "Shakshuka"},
+          "description": {"pl": "Jajka w pikantnym sosie pomidorowym, chleb na zakwasie.", "en": "Eggs in a spicy tomato sauce with sourdough bread.", "de": "Eier in würziger Tomatensoße mit Sauerteigbrot."},
+          "price": 3200, "available": true, "image": "", "imageAlt": {},
+          "allergens": ["gluten", "eggs"], "tags": ["vegetarian"], "spicy": 2, "variants": [],
+          "extras": [
+            {"code": "feta", "name": {"pl": "Ser feta", "en": "Feta cheese", "de": "Feta"}, "price": 500, "available": true},
+            {"code": "avocado", "name": {"pl": "Awokado", "en": "Avocado", "de": "Avocado"}, "price": 700, "available": true}
+          ],
+          "maxExtras": 2
+        },
+        {
+          "code": "granola",
+          "name": {"pl": "Granola z jogurtem", "en": "Granola with yoghurt", "de": "Granola mit Joghurt"},
+          "description": {"pl": "Domowa granola, jogurt, owoce sezonowe.", "en": "House granola, yoghurt and seasonal fruit.", "de": "Hausgemachtes Granola, Joghurt und saisonales Obst."},
+          "price": 2400, "available": true, "image": "", "imageAlt": {},
+          "allergens": ["gluten", "milk", "nuts"], "tags": ["vegetarian"], "spicy": 0, "variants": [], "extras": [], "maxExtras": 0
+        }
+      ]
+    },
+    {
+      "code": "cakes",
+      "name": {"pl": "Ciasta", "en": "Cakes", "de": "Kuchen"},
+      "description": {},
+      "available": true,
+      "items": [
+        {
+          "code": "cheesecake",
+          "name": {"pl": "Sernik baskijski", "en": "Basque cheesecake", "de": "Baskischer Käsekuchen"},
+          "description": {},
+          "price": 1800, "available": true, "image": "", "imageAlt": {},
+          "allergens": ["eggs", "milk"], "tags": ["vegetarian", "new"], "spicy": 0, "variants": [], "extras": [], "maxExtras": 0
+        },
+        {
+          "code": "brownie",
+          "name": {"pl": "Brownie wegańskie", "en": "Vegan brownie", "de": "Veganer Brownie"},
+          "description": {},
+          "price": 1600, "available": false, "image": "", "imageAlt": {},
+          "allergens": ["gluten", "soy", "nuts"], "tags": ["vegan"], "spicy": 0, "variants": [], "extras": [], "maxExtras": 0
+        }
+      ]
+    },
+    {
+      "code": "drinks",
+      "name": {"pl": "Napoje", "en": "Drinks", "de": "Getränke"},
+      "description": {},
+      "available": true,
+      "items": [
+        {
+          "code": "lemonade",
+          "name": {"pl": "Lemoniada", "en": "Lemonade", "de": "Limonade"},
+          "description": {"pl": "Cytryna, mięta, woda gazowana.", "en": "Lemon, mint and sparkling water.", "de": "Zitrone, Minze und Sprudelwasser."},
+          "price": 1500, "available": true, "image": "", "imageAlt": {},
+          "allergens": [], "tags": ["vegan", "gluten_free"], "spicy": 0,
+          "variants": [
+            {"code": "glass", "name": {"pl": "Szklanka 300 ml", "en": "Glass 300 ml", "de": "Glas 300 ml"}, "price": 1500, "available": true},
+            {"code": "jug", "name": {"pl": "Dzbanek 1 l", "en": "Jug 1 l", "de": "Krug 1 l"}, "price": 3800, "available": true}
+          ],
+          "extras": [], "maxExtras": 0
+        },
+        {
+          "code": "craftbeer",
+          "name": {"pl": "Piwo rzemieślnicze", "en": "Craft beer", "de": "Craft-Bier"},
+          "description": {"pl": "Lager z lokalnego browaru, 0,5 l. Podajemy osobom pełnoletnim.", "en": "Local lager, 0.5 l. Served to adults only.", "de": "Lokales Lagerbier, 0,5 l. Ausschank nur an Volljährige."},
+          "price": 1900, "available": true, "image": "", "imageAlt": {},
+          "allergens": ["gluten"], "tags": ["alcohol"], "spicy": 0, "variants": [], "extras": [], "maxExtras": 0
+        }
+      ]
+    }
+  ]
+}

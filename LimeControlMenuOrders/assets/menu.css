@@ -1,0 +1,180 @@
+/* SPDX-License-Identifier: GPL-2.0-or-later
+ * LimeControl Menu & Orders guest view. Mobile first, scoped to .lcmo, AA contrast on white. */
+.lcmo {
+    --lcmo-accent: #0b5d3b;
+    --lcmo-accent-text: #ffffff;
+    --lcmo-text: #1d1d1f;
+    --lcmo-muted: #4a4a4f;
+    --lcmo-border: #c9c9cf;
+    --lcmo-surface: #ffffff;
+    --lcmo-soft: #f3f4f1;
+    --lcmo-danger: #a1121a;
+    --lcmo-focus: #1a4fd6;
+    --lcmo-radius: 12px;
+    color: var(--lcmo-text);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+.lcmo *, .lcmo *::before, .lcmo *::after { box-sizing: border-box; }
+.lcmo.lcmo-ready .lcmo-native { display: none; }
+.lcmo-native textarea { min-height: 3rem; }
+.lcmo-sr {
+    position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+    clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.lcmo-alert, .lcmo-issues {
+    border: 2px solid var(--lcmo-danger); border-radius: var(--lcmo-radius); padding: .75rem 1rem; margin: 0 0 1rem;
+    background: #fff5f5; color: var(--lcmo-danger);
+}
+.lcmo-issues-title { font-weight: 700; margin: 0 0 .25rem; }
+.lcmo-issues ul { margin: 0; padding-left: 1.25rem; }
+.lcmo-issues:focus { outline: 3px solid var(--lcmo-focus); outline-offset: 2px; }
+.lcmo-info { background: var(--lcmo-soft); border-radius: var(--lcmo-radius); padding: .75rem 1rem; margin: 0 0 1rem; }
+
+.lcmo-cats {
+    position: sticky; top: 0; z-index: 5; background: var(--lcmo-surface); margin: 0 -.25rem 1rem; padding: .5rem .25rem;
+    border-bottom: 1px solid var(--lcmo-border);
+}
+.lcmo-cats ul { display: flex; gap: .5rem; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 .25rem; scrollbar-width: thin; }
+.lcmo-cats a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1rem; border-radius: 999px; white-space: nowrap;
+    border: 1px solid var(--lcmo-border); color: var(--lcmo-text); background: var(--lcmo-surface); text-decoration: none; font-weight: 600;
+}
+.lcmo-cats a:hover { border-color: var(--lcmo-accent); color: var(--lcmo-accent); }
+
+.lcmo-category { margin: 0 0 1.5rem; scroll-margin-top: 4.5rem; }
+.lcmo-category-name { font-size: 1.35rem; margin: 0 0 .25rem; }
+.lcmo-category-desc { color: var(--lcmo-muted); margin: 0 0 .75rem; }
+.lcmo-items { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.lcmo-item {
+    display: flex; gap: .75rem; padding: .75rem; border: 1px solid var(--lcmo-border); border-radius: var(--lcmo-radius);
+    background: var(--lcmo-surface);
+}
+.lcmo-photo { width: 96px; height: 96px; flex: 0 0 96px; object-fit: cover; border-radius: 8px; background: var(--lcmo-soft); }
+.lcmo-item-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
+.lcmo-item-name { font-size: 1.1rem; margin: 0; overflow-wrap: anywhere; }
+.lcmo-desc { margin: 0; color: var(--lcmo-muted); overflow-wrap: anywhere; }
+.lcmo-badges { display: flex; flex-wrap: wrap; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.lcmo-badge { font-size: .85rem; padding: .1rem .5rem; border-radius: 999px; background: var(--lcmo-soft); color: var(--lcmo-text); border: 1px solid var(--lcmo-border); }
+.lcmo-tag-vegan, .lcmo-tag-vegetarian { background: #e6f4ea; border-color: #8cc79e; }
+.lcmo-tag-alcohol { background: #fdf1e1; border-color: #e0a85a; }
+.lcmo-allergens { margin: 0; font-size: .9rem; }
+.lcmo-label { font-weight: 600; }
+.lcmo-item-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: auto; }
+.lcmo-price { margin: 0; font-weight: 700; font-size: 1.05rem; }
+.lcmo-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem; }
+.lcmo-in-cart { margin: 0; font-size: .9rem; color: var(--lcmo-accent); font-weight: 600; }
+.lcmo-soldout { margin: 0; font-weight: 600; color: var(--lcmo-muted); }
+.lcmo-unavailable { background: var(--lcmo-soft); }
+.lcmo-unavailable .lcmo-photo { filter: grayscale(1); opacity: .7; }
+
+.lcmo-btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 1rem;
+    border-radius: 999px; border: 2px solid var(--lcmo-accent); background: var(--lcmo-surface); color: var(--lcmo-accent);
+    font: inherit; font-weight: 700; cursor: pointer; text-align: center;
+}
+.lcmo-btn-primary { background: var(--lcmo-accent); color: var(--lcmo-accent-text); }
+.lcmo-btn-wide { flex: 1 1 auto; }
+.lcmo-btn:hover { filter: brightness(1.1); }
+.lcmo button:focus-visible, .lcmo a:focus-visible, .lcmo input:focus-visible, .lcmo textarea:focus-visible, .lcmo-dialog :focus-visible {
+    outline: 3px solid var(--lcmo-focus); outline-offset: 2px;
+}
+.lcmo-stepper { display: inline-flex; align-items: center; border: 2px solid var(--lcmo-accent); border-radius: 999px; overflow: hidden; }
+.lcmo-step {
+    min-width: 44px; min-height: 44px; border: 0; background: var(--lcmo-surface); color: var(--lcmo-accent); font-size: 1.35rem;
+    font-weight: 700; cursor: pointer; line-height: 1;
+}
+.lcmo-step[aria-disabled="true"] { color: #767676; cursor: not-allowed; }
+.lcmo-qty { min-width: 2.25rem; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.lcmo-cart {
+    border: 2px solid var(--lcmo-accent); border-radius: var(--lcmo-radius); padding: 1rem; margin: 1.5rem 0 1rem;
+    scroll-margin-top: 4.5rem; scroll-margin-bottom: 5rem;
+}
+.lcmo-cart:focus { outline: 3px solid var(--lcmo-focus); outline-offset: 2px; }
+.lcmo-cart-title { font-size: 1.35rem; margin: 0 0 .75rem; }
+.lcmo-empty { margin: 0 0 1rem; color: var(--lcmo-muted); }
+.lcmo-lines { list-style: none; margin: 0 0 .75rem; padding: 0; }
+.lcmo-line {
+    display: grid; grid-template-columns: 1fr auto; grid-template-areas: "text total" "step step"; gap: .5rem;
+    padding: .75rem 0; border-bottom: 1px solid var(--lcmo-border);
+}
+.lcmo-line-text { grid-area: text; display: flex; flex-direction: column; min-width: 0; }
+.lcmo-line-name { font-weight: 700; overflow-wrap: anywhere; }
+.lcmo-line-details, .lcmo-line-unit { color: var(--lcmo-muted); font-size: .9rem; }
+.lcmo-line .lcmo-stepper { grid-area: step; justify-self: start; }
+.lcmo-line-total { grid-area: total; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+.lcmo-total { display: flex; justify-content: space-between; font-size: 1.2rem; font-weight: 700; margin: 0 0 1rem; }
+.lcmo-fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.lcmo-fieldset legend { font-weight: 700; padding: 0; margin: 0 0 .5rem; float: none; width: auto; font-size: 1rem; }
+.lcmo-choice {
+    display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: .5rem .75rem; margin: 0 0 .5rem;
+    border: 1px solid var(--lcmo-border); border-radius: 10px; cursor: pointer; font-weight: 400;
+}
+.lcmo-choice input { width: 1.25rem; height: 1.25rem; margin: 0; flex: 0 0 auto; accent-color: var(--lcmo-accent); }
+.lcmo-choice-name { flex: 1 1 auto; }
+.lcmo-choice-price { font-variant-numeric: tabular-nums; color: var(--lcmo-muted); }
+.lcmo-choice-off { color: var(--lcmo-muted); background: var(--lcmo-soft); cursor: not-allowed; }
+.lcmo-choice:has(input:checked) { border-color: var(--lcmo-accent); box-shadow: inset 0 0 0 1px var(--lcmo-accent); }
+.lcmo-field { margin: 0 0 1rem; }
+.lcmo-field label { display: block; font-weight: 700; margin: 0 0 .25rem; }
+.lcmo-input {
+    width: 100%; min-height: 44px; padding: .5rem .75rem; font: inherit; color: var(--lcmo-text); background: var(--lcmo-surface);
+    border: 1px solid #767676; border-radius: 8px;
+}
+.lcmo-input[aria-invalid="true"] { border: 2px solid var(--lcmo-danger); }
+.lcmo-hint { margin: .25rem 0 0; color: var(--lcmo-muted); font-size: .9rem; }
+.lcmo-field-error { margin: .25rem 0 0; color: var(--lcmo-danger); font-weight: 600; }
+.lcmo-table-linked { font-weight: 700; margin: 0 0 1rem; }
+.lcmo-submit-hint { margin-top: .5rem; }
+
+.lcmo-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 1030; padding: .5rem max(1rem, env(safe-area-inset-right)) calc(.5rem + env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    background: rgba(255, 255, 255, .96); border-top: 1px solid var(--lcmo-border); box-shadow: 0 -2px 12px rgba(0, 0, 0, .12);
+    transition: transform .2s ease;
+}
+.lcmo-bar[hidden] { display: none; }
+/* Hidden bars leave the tab order (visibility) so keyboard focus never lands off screen. */
+.lcmo-bar.lcmo-bar-away { transform: translateY(120%); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
+.lcmo-bar-button {
+    display: block; width: 100%; max-width: 40rem; margin: 0 auto; min-height: 48px; border: 0; border-radius: 999px;
+    background: var(--lcmo-accent); color: var(--lcmo-accent-text); font: inherit; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+}
+html.lcmo-has-bar { scroll-padding-bottom: 5rem; }
+html.lcmo-has-bar body { padding-bottom: 5rem; }
+
+.lcmo-dialog {
+    width: min(36rem, calc(100vw - 1rem)); max-height: calc(100vh - 1rem); padding: 0; border: 0; border-radius: 16px;
+    color: var(--lcmo-text, #1d1d1f); background: #ffffff; box-shadow: 0 10px 40px rgba(0, 0, 0, .3);
+}
+.lcmo-dialog::backdrop { background: rgba(0, 0, 0, .55); }
+.lcmo-dialog-form { padding: 1.25rem; display: flex; flex-direction: column; gap: .5rem; }
+.lcmo-dialog-title { font-size: 1.35rem; margin: 0; }
+.lcmo-dialog-qty { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 0 1rem; }
+.lcmo-dialog-actions {
+    display: flex; gap: .5rem; position: sticky; bottom: 0; background: #ffffff; padding-top: .5rem; flex-wrap: wrap;
+}
+.lcmo-dialog .lcmo-hint { margin: 0 0 .5rem; }
+
+@media (min-width: 40rem) {
+    .lcmo-photo { width: 120px; height: 120px; flex-basis: 120px; }
+    .lcmo-line { grid-template-columns: 1fr auto auto; grid-template-areas: "text step total"; align-items: center; }
+    .lcmo-dialog { margin: auto; }
+}
+@media (min-width: 60rem) {
+    .lcmo-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 39.99rem) {
+    .lcmo-dialog { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 16px 16px 0 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .lcmo-bar { transition: none; }
+    html:has(.lcmo) { scroll-behavior: auto; }
+}
+@media (forced-colors: active) {
+    .lcmo-btn, .lcmo-stepper, .lcmo-choice, .lcmo-item, .lcmo-cart { border: 1px solid CanvasText; }
+    .lcmo-btn-primary, .lcmo-bar-button { forced-color-adjust: none; background: ButtonText; color: ButtonFace; }
+}
+@media print {
+    .lcmo-bar, .lcmo-cats { display: none !important; }
+}

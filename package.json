@@ -1,0 +1,18 @@
+{
+  "name": "limecontrol-menu-orders-tests",
+  "version": "0.1.1",
+  "private": true,
+  "type": "commonjs",
+  "description": "Tests for the LimeControl Menu & Orders plugin for LimeSurvey",
+  "license": "GPL-2.0-or-later",
+  "scripts": {
+    "test": "php tests/model.php && node tests/menu.test.cjs",
+    "test:browser": "node tests/guest.browser.cjs",
+    "test:integration": "python3 tests/integration/run.py",
+    "example": "php scripts/example.php",
+    "package": "python3 scripts/package.py"
+  },
+  "devDependencies": {
+    "playwright": "1.56.1"
+  }
+}

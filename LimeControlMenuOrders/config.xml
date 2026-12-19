@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+    <metadata>
+        <name>LimeControlMenuOrders</name>
+        <type>plugin</type>
+        <creationDate>2026-11-25</creationDate>
+        <lastUpdate>2026-12-18</lastUpdate>
+        <author>LimeControl contributors</author>
+        <authorUrl>https://limecontrol.eu/</authorUrl>
+        <supportUrl>https://limecontrol.eu/wtyczki.html</supportUrl>
+        <version>0.1.1</version>
+        <license>GPL-2.0-or-later</license>
+        <description><![CDATA[Interactive menu and table ordering for bars, cafés and restaurants: categories, items with photos, allergens, sizes and extras, a mobile cart with server-side price validation, a staff order board and table QR codes. Polish, English and German. / Interaktywne menu i zamówienia przy stoliku dla barów, kawiarni i restauracji.]]></description>
+    </metadata>
+    <compatibility>
+        <version>6.15</version>
+        <version>7.10</version>
+    </compatibility>
+    <updaters disabled="disabled"/>
+</config>
