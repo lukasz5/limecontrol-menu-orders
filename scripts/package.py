@@ -37,7 +37,7 @@ def manifest():
 
 def create_archive(target):
     files = {item.relative_to(FOLDER).as_posix(): item for item in FOLDER.rglob('*') if item.is_file()}
-    for extra in ('LICENSE', 'README.md', 'README.en.md', 'CHANGELOG.md', 'SECURITY.md', 'examples/kawiarnia-zamowienia.lss'):
+    for extra in ('README.md', 'README.en.md', 'CHANGELOG.md', 'SECURITY.md', 'examples/kawiarnia-zamowienia.lss'):
         files[extra] = ROOT / extra
     with ZipFile(target, 'w', ZIP_DEFLATED, compresslevel=9) as archive:
         for relative, item in sorted(files.items()):
