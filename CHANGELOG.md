@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), wersjonowanie / versioning: [SemVer](https://semver.org/).
 
+## [0.1.2] - 2026-12-23
+
+### Naprawiono / Fixed
+
+- Edycja pytania typu „Bardzo długi tekst” w klasycznym edytorze LimeSurvey nie kończy się już błędem HTTP 500, gdy wtyczka jest aktywna. Błąd dotyczył wszystkich takich pytań, także bez menu. Zapis pytania nie zmienia podłączonego menu.
+  Editing a "Huge free text" question in the classic LimeSurvey editor no longer ends with HTTP 500 while the plugin is active. The error affected all such questions, also those without a menu. Saving the question does not change the attached menu.
+
 ## [0.1.1] - 2026-12-18
 
 Pierwsze wydanie publiczne. / First public release.

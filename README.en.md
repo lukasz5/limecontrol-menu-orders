@@ -22,7 +22,7 @@ This plugin is an independent LimeControl product. It is not made or endorsed by
 
 ## Requirements
 
-- LimeSurvey Community Edition 6.15 or later in the 6 series, or 7.10 or later in the 7 series (version 0.1.1 verified on 6.15.12 and 7.10.0 with MariaDB and PostgreSQL).
+- LimeSurvey Community Edition 6.15 or later in the 6 series, or 7.10 or later in the 7 series (version 0.1.2 verified on 6.15.12 and 7.10.0 with MariaDB and PostgreSQL).
 - The PHP version required by your LimeSurvey version (tested on PHP 8.3).
 
 ## Installation

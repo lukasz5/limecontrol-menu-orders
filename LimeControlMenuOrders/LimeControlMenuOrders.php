@@ -88,8 +88,11 @@ class LimeControlMenuOrders extends PluginBase
 
     public function newQuestionAttributes()
     {
+        // LimeSurvey renders every attribute in the question editor, also hidden ones, and has no view for "none" (HTTP 500).
+        // A button group without options is a valid type that renders no input, so saving the question leaves the menu alone.
         $this->getEvent()->append('questionAttributes', [LcmoSurvey::ATTRIBUTE => [
-            'types' => 'U', 'category' => 'LimeControl', 'sortorder' => 900, 'inputtype' => 'none', 'default' => '',
+            'types' => 'U', 'category' => 'LimeControl', 'sortorder' => 900, 'inputtype' => 'buttongroup', 'options' => [],
+            'hidden' => true, 'default' => '',
             'i18n' => false, 'expression' => 0, 'xssfilter' => false, 'caption' => 'LimeControl menu',
             'help' => 'Managed by the LimeControl menu editor.',
         ]]);

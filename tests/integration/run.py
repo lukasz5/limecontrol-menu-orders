@@ -214,6 +214,7 @@ def qualify(base, tree, env, cmd, work, report):
             raise RuntimeError(f"Import failed: {imported}")
         surveys[variant] = imported
     report["surveys"] = surveys
+    report["question_editor"] = question_editor(base, env, key, surveys)
     activation = rpc(base, "activate_survey", [key, surveys["full"]])
     if not isinstance(activation, dict) or activation.get("status") != "OK":
         raise RuntimeError(f"Activation of the example failed: {activation}")
@@ -267,6 +268,21 @@ def qualify(base, tree, env, cmd, work, report):
         raise AssertionError("Responses changed after detaching and deactivating")
     report["deactivation_guard"] = "blocked while attached, allowed after detach, responses intact"
     rpc(base, "release_session_key", [key])
+
+
+def question_editor(base, env, key, surveys):
+    """0.1.1 broke LimeSurvey's own question editor (HTTP 500); saving a question there must keep the menu."""
+    def menu(qid):
+        return rpc(base, "get_question_properties", [key, qid, ["attributes"]])["attributes"].get("lcmo_menu") or ""
+    for variant, attached in (("full", True), ("bare", False)):
+        question, = [q for q in rpc(base, "list_questions", [key, surveys[variant]]) if q["title"] == "ORDER"]
+        before = menu(int(question["qid"]))
+        if bool(before) != attached:
+            raise AssertionError(f"Unexpected menu in {variant}: {before[:80]!r}")
+        node("question-editor.cjs", base, question["qid"], env=env)
+        if menu(int(question["qid"])) != before:
+            raise AssertionError(f"Saving the question changed the menu in {variant}")
+    return "opens and saves with and without a menu, menu unchanged"
 
 
 def forged_order():

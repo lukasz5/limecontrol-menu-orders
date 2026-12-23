@@ -22,7 +22,7 @@ Wtyczka jest niezależnym produktem LimeControl. Nie jest produktem LimeSurvey G
 
 ## Wymagania
 
-- LimeSurvey Community Edition 6.15 lub nowsza z serii 6 albo 7.10 lub nowsza z serii 7 (wersja 0.1.1 sprawdzona na 6.15.12 i 7.10.0 z MariaDB i PostgreSQL).
+- LimeSurvey Community Edition 6.15 lub nowsza z serii 6 albo 7.10 lub nowsza z serii 7 (wersja 0.1.2 sprawdzona na 6.15.12 i 7.10.0 z MariaDB i PostgreSQL).
 - PHP w wersji wymaganej przez daną wersję LimeSurvey (testy na PHP 8.3).
 
 ## Instalacja
