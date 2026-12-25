@@ -5,7 +5,7 @@
 Example:
   python3 tests/integration/run.py --version 6.15.12 --engine mariadb --archive ~/Downloads/LimeSurvey-6.15.12.tar.gz
   python3 tests/integration/run.py --version 7.10.0 --engine mariadb --archive ~/Downloads/LimeSurvey-7.10.0-261109.tar.gz
-  python3 tests/integration/run.py --version 7.11.0 --engine postgres --archive ~/Downloads/limesurvey7.11.0.zip
+  python3 tests/integration/run.py --version 7.16.0 --engine postgres --archive ~/Downloads/limesurvey7.16.0+261221.zip
 
 The runner creates its own database (lcmo_test_<random>) and drops it afterwards unless --keep is given.
 Database access: LCMO_MYSQL_DSN (default unix socket /tmp/mysql.sock) or LCMO_PG_DSN (default 127.0.0.1:5432),
@@ -41,6 +41,7 @@ CHECKSUMS = {
     # GitHub archive of the tag 7.10.0+261109, the same one our Docker kit installs.
     "7.10.0": "372551db149955883c4942d492c6c252ca31e55ad53e0561e1576d6d18e7c217",
     "7.11.0": "cf2df8f0269bfdf9aab10ee4da83b7e259ca3dc854da89ba570669f3c0d9985f",
+    "7.16.0": "7f256fcc37f35a406688257d2ac6a370f94c4494a00706f54a504efcfea1f261",
 }
 ADMIN, PASSWORD = "lcmoadmin", "LCMOtest-Cafe-" + secrets.token_hex(6)
 
@@ -378,7 +379,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--version", required=True, choices=sorted(CHECKSUMS))
     parser.add_argument("--engine", required=True, choices=["mariadb", "postgres"])
-    parser.add_argument("--archive", required=True, type=Path, help="LimeSurvey source archive (.tar.gz for 6.15.12 and 7.10.0, .zip for 7.11.0)")
+    parser.add_argument("--archive", required=True, type=Path, help="LimeSurvey source archive (.tar.gz for 6.15.12 and 7.10.0, .zip for 7.11.0 and 7.16.0)")
     parser.add_argument("--dist", type=Path, default=ROOT / "dist")
     parser.add_argument("--php", default=os.environ.get("PHP_BINARY", "php"))
     parser.add_argument("--keep", action="store_true", help="keep the work folder and database for inspection")

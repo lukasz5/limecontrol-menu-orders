@@ -102,6 +102,8 @@ async function guestAudit(page, label) {
         for (const node of document.querySelectorAll('.lcmo [id], dialog [id]')) ids.set(node.id, (ids.get(node.id) || 0) + 1);
         for (const [id, count] of ids) if (count > 1) out.push('duplicate id ' + id);
         for (const node of document.querySelectorAll('.lcmo [aria-labelledby], .lcmo [aria-describedby], .lcmo label[for]')) {
+            // LimeSurvey's own hidden field: since 7.16 it always points to a help text, even when the question has none.
+            if (node.closest('.lcmo-native')) continue;
             for (const attr of ['aria-labelledby', 'aria-describedby', 'for']) {
                 for (const id of (node.getAttribute(attr) || '').split(/\s+/).filter(Boolean)) if (!document.getElementById(id)) out.push(attr + ' -> missing ' + id);
             }
