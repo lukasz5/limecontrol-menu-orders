@@ -32,7 +32,7 @@
 .lcmo-info { background: var(--lcmo-soft); border-radius: var(--lcmo-radius); padding: .75rem 1rem; margin: 0 0 1rem; }
 
 .lcmo-cats {
-    position: sticky; top: 0; z-index: 5; background: var(--lcmo-surface); margin: 0 -.25rem 1rem; padding: .5rem .25rem;
+    position: sticky; top: var(--lcmo-top, 0px); z-index: 5; background: var(--lcmo-surface); margin: 0 -.25rem 1rem; padding: .5rem .25rem;
     border-bottom: 1px solid var(--lcmo-border);
 }
 .lcmo-cats ul { display: flex; gap: .5rem; overflow-x: auto; list-style: none; margin: 0; padding: 0 0 .25rem; scrollbar-width: thin; }
@@ -42,7 +42,12 @@
 }
 .lcmo-cats a:hover { border-color: var(--lcmo-accent); color: var(--lcmo-accent); }
 
-.lcmo-category { margin: 0 0 1.5rem; scroll-margin-top: 4.5rem; }
+/* Landscape phones and high zoom: a sticky bar next to the theme header would leave too little room for the menu. */
+@media (max-height: 30rem) { .lcmo-cats { position: static; } }
+
+/* --lcmo-top: height of the theme header fixed at the top (menu.js); 4.5rem: the category bar. */
+.lcmo-category, .lcmo-item button, .lcmo-cart button, .lcmo-cart input, .lcmo-cart textarea { scroll-margin-top: calc(var(--lcmo-top, 0px) + 4.5rem); }
+.lcmo-category { margin: 0 0 1.5rem; }
 .lcmo-category-name { font-size: 1.35rem; margin: 0 0 .25rem; }
 .lcmo-category-desc { color: var(--lcmo-muted); margin: 0 0 .75rem; }
 .lcmo-items { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
@@ -89,7 +94,7 @@
 
 .lcmo-cart {
     border: 2px solid var(--lcmo-accent); border-radius: var(--lcmo-radius); padding: 1rem; margin: 1.5rem 0 1rem;
-    scroll-margin-top: 4.5rem; scroll-margin-bottom: 5rem;
+    scroll-margin-top: calc(var(--lcmo-top, 0px) + 4.5rem); scroll-margin-bottom: 5rem;
 }
 .lcmo-cart:focus { outline: 3px solid var(--lcmo-focus); outline-offset: 2px; }
 .lcmo-cart-title { font-size: 1.35rem; margin: 0 0 .75rem; }

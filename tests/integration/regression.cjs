@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-or-later
 // Regression checks for the defects fixed in 0.1.1: real orders next to rejected forgeries, a full board, deleted responses
-// and the language of the staff panel.
+// and the language of the staff panel. Later: the category bar under the fixed header of LimeSurvey's own survey themes.
 'use strict';
 const assert = require('node:assert/strict');
 const { launch, local, login, direct } = require('./common.cjs');
@@ -30,6 +30,31 @@ async function order(browser, base, sid, variant) {
     await context.close();
 }
 
+async function header(browser, base, sid, theme) {
+    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, locale: 'pl-PL' });
+    const page = await context.newPage();
+    await page.goto(base + '/index.php/' + sid + '?lang=pl&newtest=Y');
+    await page.locator('.lcmo.lcmo-ready').waitFor();
+    const look = () => page.evaluate(() => {
+        const nav = document.querySelector('#survey-nav').getBoundingClientRect();
+        const bar = document.querySelector('.lcmo-cats').getBoundingClientRect();
+        const link = document.querySelector('.lcmo-cats a').getBoundingClientRect();
+        const hit = document.elementFromPoint(link.left + link.width / 2, link.top + link.height / 2);
+        return { fixed: getComputedStyle(document.querySelector('#survey-nav')).position, nav: nav.bottom, top: bar.top, bottom: bar.bottom,
+            reachable: !!hit && !!hit.closest('.lcmo-cats') };
+    });
+    await page.evaluate(() => window.scrollTo({ top: 900, behavior: 'instant' }));
+    await page.waitForTimeout(200);
+    const seen = await look();
+    assert.equal(seen.fixed, 'fixed', theme + ': the theme has a fixed header');
+    assert.ok(seen.reachable && Math.abs(seen.top - seen.nav) <= 1, theme + ': category bar sticks below the theme header: ' + JSON.stringify(seen));
+    await page.locator('.lcmo-cats a').nth(2).click();
+    await page.waitForTimeout(900);
+    const heading = await page.locator('.lcmo-category-name').nth(2).boundingBox();
+    assert.ok(heading.y >= (await look()).bottom && heading.y < 400, theme + ': category heading visible below the bar, at ' + heading.y);
+    await context.close();
+}
+
 async function main() {
     const [baseArg, mode, json] = process.argv.slice(2);
     const base = local(baseArg);
@@ -38,6 +63,10 @@ async function main() {
     try {
         if (mode === 'orders') {
             for (const [variant, sid] of Object.entries(data)) await order(browser, base, sid, variant);
+            return;
+        }
+        if (mode === 'header') {
+            await header(browser, base, data.sid, data.theme);
             return;
         }
         if (mode === 'languages') {

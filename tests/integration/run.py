@@ -43,6 +43,7 @@ CHECKSUMS = {
     "7.11.0": "cf2df8f0269bfdf9aab10ee4da83b7e259ca3dc854da89ba570669f3c0d9985f",
     "7.16.0": "7f256fcc37f35a406688257d2ac6a370f94c4494a00706f54a504efcfea1f261",
 }
+THEMES = ["fruity_twentythree", "fruity", "vanilla"]
 ADMIN, PASSWORD = "lcmoadmin", "LCMOtest-Cafe-" + secrets.token_hex(6)
 
 
@@ -251,6 +252,15 @@ def qualify(base, tree, env, cmd, work, report):
     if len(mails) != len(expected):
         raise AssertionError(f"Expected {len(expected)} notifications, got {len(mails)}")
     report["notifications"] = len(mails)
+
+    # The category bar must not hide under the fixed header of LimeSurvey's own survey themes.
+    template = rpc(base, "get_survey_properties", [key, surveys["full"], ["template"]])["template"]
+    for theme in THEMES:
+        if not rpc(base, "set_survey_properties", [key, surveys["full"], {"template": theme}]).get("template"):
+            raise AssertionError(f"Survey theme not set: {theme}")
+        node("regression.cjs", base, "header", json.dumps({"sid": surveys["full"], "theme": theme}), env=env)
+    rpc(base, "set_survey_properties", [key, surveys["full"], {"template": template}])
+    report["themes"] = THEMES
 
     report["regressions"] = regressions(base, tree, env, cmd, work, key)
 
