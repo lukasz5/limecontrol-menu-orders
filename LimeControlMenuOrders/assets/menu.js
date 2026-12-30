@@ -406,9 +406,32 @@
                 this.bar.classList.toggle('lcmo-bar-away', entries.some(entry => entry.isIntersecting));
             }).observe(this.cart);
         }
+        this.followHeader();
         const form = this.container.closest('form');
         if (form) form.addEventListener('submit', event => this.beforeSubmit(event));
         if (this.issueBox) root.setTimeout(() => this.issueBox.focus(), 50);
+    };
+
+    // Survey themes keep their own header at the top of the screen (#survey-nav in LimeSurvey themes). The category bar and everything
+    // we scroll to go below it. A header taller than half of the screen, e.g. an opened phone menu, is ignored.
+    Menu.prototype.followHeader = function () {
+        const headers = [...root.document.querySelectorAll('#survey-nav, .fixed-top, .navbar-fixed-top, .sticky-top, body > header')]
+            .filter(node => !this.container.contains(node));
+        const measure = () => {
+            let height = 0;
+            for (const node of headers) {
+                const style = root.getComputedStyle(node);
+                const stuck = style.position === 'fixed' || (style.position === 'sticky' && node.parentElement.contains(this.container));
+                const bottom = parseFloat(style.top) + node.getBoundingClientRect().height;
+                if (stuck && bottom > height && bottom <= root.innerHeight / 2) height = bottom;
+            }
+            this.container.style.setProperty('--lcmo-top', height + 'px');
+        };
+        measure();
+        if ('ResizeObserver' in root) {
+            const observer = new root.ResizeObserver(measure);
+            for (const node of headers) observer.observe(node);
+        }
     };
 
     Menu.prototype.closeDialog = function () {

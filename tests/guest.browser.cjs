@@ -58,10 +58,10 @@ fs.writeFileSync(path.join(tmp, 'espresso.png'), png(32, 32));
 fs.copyFileSync(path.join(assets, 'menu.js'), path.join(tmp, 'menu.js'));
 fs.copyFileSync(path.join(assets, 'menu.css'), path.join(tmp, 'menu.css'));
 
-function page(name, options) {
+function page(name, options, header) {
     const config = execFileSync(php, [path.join(__dirname, 'fixtures/guest-config.php'), JSON.stringify(options)], { encoding: 'utf8' });
     const html = `<!doctype html><html lang="${options.language}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Test</title><link rel="stylesheet" href="menu.css"><style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#fff}</style></head><body>
+<title>Test</title><link rel="stylesheet" href="menu.css"><style>body{font-family:system-ui,sans-serif;margin:0;padding:16px;background:#fff}</style></head><body>${header || ''}
 <form id="limesurvey" method="post" action="#"><h1>Kawiarnia</h1><div class="question-container"><div class="question-text">Zamówienie</div>
 <div class="lcmo" data-lcmo-question="ORDER"><script type="application/json" class="lcmo-config">${config}</script>
 <noscript><p class="lcmo-alert" role="alert">noscript</p></noscript><div class="lcmo-native"><textarea class="form-control" name="123456X1X1" id="answer123456X1X1"></textarea></div></div></div>
@@ -260,9 +260,48 @@ async function notObscured(p) {
         assert.match(await r.textContent('.lcmo-cart'), /scannen Sie den QR-Code/);
         assert.match(await r.textContent('.lcmo-bar-button'), /Bestellung: 1 Stk\. · 9,00\s(zł|PLN)/);
 
+        // A survey theme with its own header fixed at the top, like #survey-nav in LimeSurvey themes: the category bar stays below it.
+        const s = await context.newPage();
+        s.on('pageerror', error => errors.push(error.message));
+        await s.goto(page('header', { language: 'en' }, '<header id="survey-nav" class="navbar fixed-top" '
+            + 'style="position:fixed;top:0;left:0;right:0;height:75px;z-index:1030;background:#eee"></header><div style="height:75px"></div>'));
+        await s.waitForSelector('.lcmo-app');
+        const bar = () => s.evaluate(() => {
+            const rect = document.querySelector('.lcmo-cats').getBoundingClientRect();
+            const link = document.querySelector('.lcmo-cats a').getBoundingClientRect();
+            const hit = document.elementFromPoint(link.left + link.width / 2, link.top + link.height / 2);
+            return { top: Math.round(rect.top), bottom: rect.bottom, reachable: !!hit && !!hit.closest('.lcmo-cats') };
+        });
+        const scrollTo = y => s.evaluate(top => window.scrollTo({ top, behavior: 'instant' }), y);
+        await scrollTo(900);
+        assert.deepEqual({ ...await bar(), bottom: 0 }, { top: 75, bottom: 0, reachable: true }, 'category bar sticks below the theme header');
+        await s.locator('.lcmo-cats a').nth(2).click();
+        await s.waitForTimeout(700);
+        const heading = await s.locator('.lcmo-category-name').nth(2).boundingBox();
+        assert.ok(heading.y >= (await bar()).bottom && heading.y < 300, 'category heading is visible below the bar, at ' + heading.y);
+        // Keyboard users going backwards must see what they focus.
+        await s.locator('.lcmo-category').nth(3).locator('.lcmo-btn').last().focus();
+        for (let i = 0; i < 6; i++) {
+            await s.keyboard.press('Shift+Tab');
+            await s.waitForTimeout(60);
+            assert.equal(await notObscured(s), true, 'focused button not hidden by the header or the category bar, step ' + i);
+        }
+        await scrollTo(900);
+        await s.evaluate(() => { document.getElementById('survey-nav').style.height = '120px'; });
+        await s.waitForTimeout(100);
+        assert.equal((await bar()).top, 120, 'category bar follows a header that grows');
+        await s.evaluate(() => { document.getElementById('survey-nav').style.position = 'static'; });
+        await s.waitForTimeout(100);
+        await scrollTo(900);
+        assert.equal((await bar()).top, 0, 'no gap when the header scrolls away');
+        // Landscape phones and high zoom: header, bar and cart button would leave too little room.
+        await s.setViewportSize({ width: 740, height: 340 });
+        await scrollTo(900);
+        assert.ok((await bar()).bottom < 0, 'category bar scrolls away on a low screen');
+
         assert.deepEqual(errors, [], 'no page errors');
         assert.deepEqual(external, [], 'no external requests');
-        console.log('PASS guest view: ordering, dialog, keyboard focus, cart, table rules, three languages, accessibility checks');
+        console.log('PASS guest view: ordering, dialog, keyboard focus, cart, table rules, category bar under a theme header, three languages, accessibility checks');
     } finally {
         await browser.close();
         if (!process.env.LCMO_SCREENSHOTS) fs.rmSync(tmp, { recursive: true, force: true });

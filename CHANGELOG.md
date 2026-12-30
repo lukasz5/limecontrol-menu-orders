@@ -2,6 +2,13 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/), wersjonowanie / versioning: [SemVer](https://semver.org/).
 
+## [0.1.3] - 2026-12-30
+
+### Naprawiono / Fixed
+
+- Pasek kategorii w widoku gościa zostaje na ekranie podczas przewijania także wtedy, gdy motyw ankiety ma własny przypięty nagłówek. Wcześniej chował się pod nim, również w domyślnym motywie Fruity TwentyThree. Nagłówki kategorii, koszyk i przyciski wybrane klawiaturą też nie są już zasłaniane. Na niskim ekranie (telefon poziomo, duże powiększenie) pasek przewija się razem z menu.
+  The category bar in the guest view stays on screen while scrolling also when the survey theme has its own fixed header. Before, it was hidden under that header, also in the default Fruity TwentyThree theme. Category headings, the cart and buttons focused with the keyboard are no longer covered either. On a low screen (a phone held sideways, high zoom) the bar scrolls away with the menu.
+
 ## [0.1.2] - 2026-12-23
 
 ### Naprawiono / Fixed

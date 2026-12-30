@@ -1,6 +1,6 @@
 {
   "name": "limecontrol-menu-orders-tests",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "commonjs",
   "description": "Tests for the LimeControl Menu & Orders plugin for LimeSurvey",
